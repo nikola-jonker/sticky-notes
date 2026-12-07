@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+    <h2>{{ page_title }}</h2>
+    <a class="button" href="{% url 'note_create' %}">Add note</a>
+
+    <div class="notes">
+        {% for note in notes %}
+            <div class="note">
+                <h3>
+                    <a href="{% url 'note_detail' pk=note.pk %}">
+                        {{ note.title }}
+                    </a>
+                </h3>
+                <p>{{ note.content }}</p>
+            </div>
+        {% empty %}
+            <p>No notes yet. Add your first one!</p>
+        {% endfor %}
+    </div>
+{% endblock %}
